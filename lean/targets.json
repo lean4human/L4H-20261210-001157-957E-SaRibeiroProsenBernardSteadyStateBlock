@@ -24,6 +24,30 @@
           "value": "若能化成马尔可夫形式，稳态块自身即可用作连续时间马尔可夫生成元，论文的对称性分类也可应用于该块。"
         }
       },
+      "review": {
+        "boundary_cases": "The normalization and containment hypotheses exclude empty ambient and block dimensions. The column criterion permits zero rates, and a one-dimensional eligible block acts as zero on its stationary line.",
+        "correspondence": {
+          "conclusion": "For each admissible block A, there must exist a unit complex matrix S and a real column Markov generator B of size d with S⁻¹ A S = B after entrywise complexification.",
+          "correspondence": "The English manuscript and the accepted bilingual fields give the same candidate block, restrictions and conclusion. Target lines 7–30 implement them through typed matrix and vector operations.",
+          "definitions": "Equations (1)–(5) give the probability-column and commuting-generator conventions. The archived reading fixes the full real eigenspace and tests its complex unitary commutant.",
+          "hypotheses": "The target requires a real column generator, a real orthogonal commuting U, a normalized stationary probability p, a full orthonormal eigenspace frame containing p, and the scalar unitary commutant.",
+          "reviewer": "site-review-RETnB-G3H7JRA82YY-tzf-cYAHPBV5e5LJZbiyWJBKY",
+          "scope": "The paper gives the conjectural context in §2 and an adapted-basis sufficient case in Appendix A. The exact real orthogonal scope and commutant criterion follow issue #17999 and the fixed claim.",
+          "source_statement": "The conjecture at the top of printed p. 5, after Eq. (5) on p. 4, asks if the symmetry block containing the invariant measure can be recast into Markov form."
+        },
+        "dependencies": "Target imports Mathlib and defines its column generator predicate locally. Complexification is explicit. The related fixed TrureTuring module is an independent solution dependency.",
+        "domains": "N and d range over natural numbers. L, U, V, B, p, u and frame coordinates are real. The commuting unitary matrices, their scalar factors and the conjugating matrix are complex.",
+        "evidence": {
+          "audit_sha256": "a4605dd7becdd677f064b16ae5ece41b5b795a8be946affc71387706df717813",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c560de55d72087175bc3eaa35ac85b5a3496f0e2ee93f64a58989634b9be114d"
+        },
+        "nonvacuity": "Identity symmetry with a one-state zero generator gives admissible data. The upstream result also gives admissible four-state data with a three-dimensional irreducible stationary block.",
+        "preparer": "site-publication-1450c3f4ca22753db3e954db1bd44b9e50810974",
+        "reviewer": "site-review-RETnB-G3H7JRA82YY-tzf-cYAHPBV5e5LJZbiyWJBKY",
+        "source_sha256": "1dc6bfbaeca6b508b09823f3f484950c59a47fa01730560d02251fffe05805ab",
+        "target_digest": "bceefd38be20034151a1301d21ed9dad4f626f4f3f728fc7b68fe6f00fe38ed4"
+      },
       "source": {
         "authors": [
           "Lucas Sá",
@@ -37,7 +61,7 @@
         "revision": "1450c3f4ca22753db3e954db1bd44b9e50810974",
         "sha256": "1dc6bfbaeca6b508b09823f3f484950c59a47fa01730560d02251fffe05805ab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bceefd38be20034151a1301d21ed9dad4f626f4f3f728fc7b68fe6f00fe38ed4"
     }
   }
