@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-001157-957E-SaRibeiroProsenBernardSteadyStateBlock",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $L$ be a finite-state continuous-time Markov generator on $\\mathbb R^N$, let $U$ be a real orthogonal matrix commuting with $L$, and let $p$ be a stationary probability vector for $L$. For any real eigenvalue $u$ of $U$ whose full eigenspace $E=\\ker(U-uI_N)$ contains $p$, take an orthonormal basis of $E$ with column matrix $V\\in\\mathbb R^{N\\times d}$. The matrix of $L|_E$ in this basis is $A=V^{\\mathsf T}LV$.\n\nSuppose the block is irreducible in the sense that every complex unitary $X$ with $XA=AX$ is a scalar multiple of $I_d$. Must there exist an invertible $S\\in\\mathbb C^{d\\times d}$ and a real Markov generator $B\\in\\mathbb R^{d\\times d}$ such that $S^{-1}AS=B$? Real matrices in these complex matrix equations are viewed over $\\mathbb C$.",
+          "title": "Sá–Ribeiro–Prosen–Bernard steady-state block conjecture for real orthogonal symmetries",
+          "value": "A Markov form would let the steady-state block be treated as a continuous-time Markov generator in its own right and permit the paper’s symmetry classification to be applied to that block."
+        },
+        "zh": {
+          "statement": "设 $L$ 是作用在 $\\mathbb R^N$ 上的有限状态连续时间马尔可夫生成元，$U$ 是与 $L$ 交换的实正交矩阵，$p$ 是 $L$ 的平稳概率向量。对 $U$ 的任意实特征值 $u$，若其整个特征空间 $E=\\ker(U-uI_N)$ 包含 $p$，取 $E$ 的一组标准正交基，将基向量排成矩阵 $V\\in\\mathbb R^{N\\times d}$ 的列。$L$ 在 $E$ 上的限制在这组基下的矩阵为 $A=V^{\\mathsf T}LV$。\n\n设该块不可约，即每个满足 $XA=AX$ 的复酉矩阵 $X$ 都是 $I_d$ 的标量倍数。是否必存在可逆矩阵 $S\\in\\mathbb C^{d\\times d}$ 和实马尔可夫生成元 $B\\in\\mathbb R^{d\\times d}$，使得 $S^{-1}AS=B$？这些复矩阵等式中的实矩阵均通过自然嵌入视为复矩阵。",
+          "title": "Sá–Ribeiro–Prosen–Bernard 稳态块猜想的实正交对称情形",
+          "value": "若能化成马尔可夫形式，稳态块自身即可用作连续时间马尔可夫生成元，论文的对称性分类也可应用于该块。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lucas Sá",
+          "Pedro Ribeiro",
+          "Tomaž Prosen",
+          "Denis Bernard"
+        ],
+        "locator": "§2, printed pp. 4–5, paragraph following Eq. (5) and continuing at the top of p. 5. It is, however, natural to conjecture that the block containing the invariant measure of the Markov process (henceforth referred to as the steady-state block) can still be recast into Markov form.",
+        "path": "README.md",
+        "prior_credit": "Lucas Sá, Pedro Ribeiro, Tomaž Prosen and Denis Bernard pose the conjecture after Eq. (5). In Appendix A they establish Markov form for a symmetric sector with an adapted nonnegative basis and the deterministic conditional probabilities of Eq. (A3).",
+        "revision": "1450c3f4ca22753db3e954db1bd44b9e50810974",
+        "sha256": "1dc6bfbaeca6b508b09823f3f484950c59a47fa01730560d02251fffe05805ab"
+      },
+      "state": "preparing",
+      "target_digest": "bceefd38be20034151a1301d21ed9dad4f626f4f3f728fc7b68fe6f00fe38ed4"
+    }
+  }
 }
