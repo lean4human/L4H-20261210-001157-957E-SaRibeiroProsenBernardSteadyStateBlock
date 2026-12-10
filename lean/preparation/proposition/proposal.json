@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A real square matrix $M$ is a Markov generator when $M_{ij}\\ge 0$ for $i\\ne j$ and $\\sum_i M_{ij}=0$ for each column $j$.",
+      "id": "markov-generator",
+      "lean_fragment": "def SteadyStateBlock.IsMarkovGenerator {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  (∀ i j, i ≠ j → 0 ≤ M i j) ∧ ∀ j, ∑ i, M i j = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$U$ be a real orthogonal matrix commuting with $L$",
+      "id": "commuting-orthogonal-symmetry",
+      "lean_fragment": "    U ∈ Matrix.orthogonalGroup (Fin N) ℝ →\n    U * L = L * U →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Stationarity means $p_i\\ge 0$ for every $i$, $\\sum_i p_i=1$, and $Lp=0$.",
+      "id": "stationary-probability",
+      "lean_fragment": "    ((∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1) →\n    L *ᵥ p = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any real eigenvalue $u$ of $U$ whose full eigenspace $E=\\ker(U-uI_N)$ contains $p$, take an orthonormal basis of $E$ with column matrix $V\\in\\mathbb R^{N\\times d}$.",
+      "id": "full-eigenspace-and-frame",
+      "lean_fragment": "    ∀ (d : ℕ) (V : Matrix (Fin N) (Fin d) ℝ) (u : ℝ),\n      Vᵀ * V = 1 →\n      L * V = V * (Vᵀ * L * V) →\n      U * V = u • V →\n      (∀ x, U *ᵥ x = u • x → ∃ c, V *ᵥ c = x) →\n      (∃ c, V *ᵥ c = p) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix of $L|_E$ in this basis is $A=V^{\\mathsf T}LV$.",
+      "id": "restriction",
+      "lean_fragment": "      L * V = V * (Vᵀ * L * V) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose the block is irreducible in the sense that every complex unitary $X$ with $XA=AX$ is a scalar multiple of $I_d$.",
+      "id": "unitary-commutant",
+      "lean_fragment": "      (∀ X : Matrix (Fin d) (Fin d) ℂ,\n        X ∈ Matrix.unitaryGroup (Fin d) ℂ →\n        X * (Vᵀ * L * V).map Complex.ofReal = (Vᵀ * L * V).map Complex.ofReal * X →\n        ∃ μ : ℂ, X = μ • (1 : Matrix (Fin d) (Fin d) ℂ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist an invertible $S\\in\\mathbb C^{d\\times d}$ and a real Markov generator $B\\in\\mathbb R^{d\\times d}$ such that $S^{-1}AS=B$? Real matrices in these complex matrix equations are viewed over $\\mathbb C$.",
+      "id": "same-dimension-markov-form",
+      "lean_fragment": "      ∃ (S : Matrix (Fin d) (Fin d) ℂ) (B : Matrix (Fin d) (Fin d) ℝ),\n        IsUnit S ∧ SteadyStateBlock.IsMarkovGenerator B ∧\n        S⁻¹ * (Vᵀ * L * V).map Complex.ofReal * S = B.map Complex.ofReal",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1450c3f4ca22753db3e954db1bd44b9e50810974",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the real orthogonal symmetry case. It gives the full eigenspace and its orthonormal coordinates, expresses irreducibility through the complex unitary commutant, and asks for a same-size real column generator related by complex similarity.",
+      "credit": "Lucas Sá, Pedro Ribeiro, Tomaž Prosen and Denis Bernard pose the conjecture in §2 of arXiv:2406.17955v2 and prove an additional-hypotheses case in Appendix A. The later fixed TrureTuring declaration result refutes the registered case.",
+      "motivation": "The paper asks whether the symmetry block containing a stationary distribution can itself serve as a continuous-time Markov generator, which would allow the symmetry classification to apply to its restricted dynamics.",
+      "statement": "Let $L$ be a finite-state continuous-time Markov generator on $\\mathbb R^N$, let $U$ be a real orthogonal matrix commuting with $L$, and let $p$ be a stationary probability vector for $L$. For any real eigenvalue $u$ of $U$ whose full eigenspace $E=\\ker(U-uI_N)$ contains $p$, take an orthonormal basis of $E$ with column matrix $V\\in\\mathbb R^{N\\times d}$. The matrix of $L|_E$ in this basis is $A=V^{\\mathsf T}LV$.\n\nSuppose the block is irreducible in the sense that every complex unitary $X$ with $XA=AX$ is a scalar multiple of $I_d$. Must there exist an invertible $S\\in\\mathbb C^{d\\times d}$ and a real Markov generator $B\\in\\mathbb R^{d\\times d}$ such that $S^{-1}AS=B$? Real matrices in these complex matrix equations are viewed over $\\mathbb C$.",
+      "title": "Sá–Ribeiro–Prosen–Bernard steady-state block conjecture for real orthogonal symmetries"
+    },
+    "zh": {
+      "contribution": "本题固定实正交交换对称的情形，在包含平稳概率向量的整个特征空间取标准正交基，以复酉交换子均为标量刻画不可约性，并问是否存在经复相似得到的同维实列约定生成元。",
+      "credit": "Lucas Sá、Pedro Ribeiro、Tomaž Prosen、Denis Bernard 在 arXiv:2406.17955v2 第 2 节提出猜想，并在附录 A 证明带附加假设的情形。固定版本的 TrureTuring 声明 result 给出本题的后续否证。",
+      "motivation": "论文追问包含平稳分布的对称性块能否化为连续时间马尔可夫生成元，以便将对称性分类应用于该块上的动力学。",
+      "statement": "设 $L$ 是作用在 $\\mathbb R^N$ 上的有限状态连续时间马尔可夫生成元，$U$ 是与 $L$ 交换的实正交矩阵，$p$ 是 $L$ 的平稳概率向量。对 $U$ 的任意实特征值 $u$，若其整个特征空间 $E=\\ker(U-uI_N)$ 包含 $p$，取 $E$ 的一组标准正交基，将基向量排成矩阵 $V\\in\\mathbb R^{N\\times d}$ 的列。$L$ 在 $E$ 上的限制在这组基下的矩阵为 $A=V^{\\mathsf T}LV$。\n\n设该块不可约，即每个满足 $XA=AX$ 的复酉矩阵 $X$ 都是 $I_d$ 的标量倍数。是否必存在可逆矩阵 $S\\in\\mathbb C^{d\\times d}$ 和实马尔可夫生成元 $B\\in\\mathbb R^{d\\times d}$，使得 $S^{-1}AS=B$？这些复矩阵等式中的实矩阵均通过自然嵌入视为复矩阵。",
+      "title": "Sá–Ribeiro–Prosen–Bernard 稳态块猜想的实正交对称情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-001157-957E-SaRibeiroProsenBernardSteadyStateBlock",
+  "review_scope": {
+    "boundary_cases": "The normalization and containment hypotheses exclude empty ambient and block dimensions. The column criterion permits zero rates, and a one-dimensional eligible block acts as zero on its stationary line.",
+    "correspondence": {
+      "conclusion": "For each admissible block A, there must exist a unit complex matrix S and a real column Markov generator B of size d with S⁻¹ A S = B after entrywise complexification.",
+      "correspondence": "The English manuscript and the accepted bilingual fields give the same candidate block, restrictions and conclusion. Target lines 7–30 implement them through typed matrix and vector operations.",
+      "definitions": "Equations (1)–(5) give the probability-column and commuting-generator conventions. The archived reading fixes the full real eigenspace and tests its complex unitary commutant.",
+      "hypotheses": "The target requires a real column generator, a real orthogonal commuting U, a normalized stationary probability p, a full orthonormal eigenspace frame containing p, and the scalar unitary commutant.",
+      "reviewer": "site-review-RETnB-G3H7JRA82YY-tzf-cYAHPBV5e5LJZbiyWJBKY",
+      "scope": "The paper gives the conjectural context in §2 and an adapted-basis sufficient case in Appendix A. The exact real orthogonal scope and commutant criterion follow issue #17999 and the fixed claim.",
+      "source_statement": "The conjecture at the top of printed p. 5, after Eq. (5) on p. 4, asks if the symmetry block containing the invariant measure can be recast into Markov form."
+    },
+    "dependencies": "Target imports Mathlib and defines its column generator predicate locally. Complexification is explicit. The related fixed TrureTuring module is an independent solution dependency.",
+    "domains": "N and d range over natural numbers. L, U, V, B, p, u and frame coordinates are real. The commuting unitary matrices, their scalar factors and the conjugating matrix are complex.",
+    "nonvacuity": "Identity symmetry with a one-state zero generator gives admissible data. The upstream result also gives admissible four-state data with a three-dimensional irreducible stationary block.",
+    "preparer": "site-publication-1450c3f4ca22753db3e954db1bd44b9e50810974",
+    "reviewer": "site-review-RETnB-G3H7JRA82YY-tzf-cYAHPBV5e5LJZbiyWJBKY",
+    "source_sha256": "1dc6bfbaeca6b508b09823f3f484950c59a47fa01730560d02251fffe05805ab",
+    "target_digest": "bceefd38be20034151a1301d21ed9dad4f626f4f3f728fc7b68fe6f00fe38ed4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lucas Sá",
+      "Pedro Ribeiro",
+      "Tomaž Prosen",
+      "Denis Bernard"
+    ],
+    "locator": "§2, printed pp. 4–5, paragraph following Eq. (5) and continuing at the top of p. 5. It is, however, natural to conjecture that the block containing the invariant measure of the Markov process (henceforth referred to as the steady-state block) can still be recast into Markov form.",
+    "path": "README.md",
+    "prior_credit": "Lucas Sá, Pedro Ribeiro, Tomaž Prosen and Denis Bernard pose the conjecture after Eq. (5). In Appendix A they establish Markov form for a symmetric sector with an adapted nonnegative basis and the deterministic conditional probabilities of Eq. (A3).",
+    "revision": "1450c3f4ca22753db3e954db1bd44b9e50810974",
+    "sha256": "1dc6bfbaeca6b508b09823f3f484950c59a47fa01730560d02251fffe05805ab"
+  },
+  "source_digest": "1dc6bfbaeca6b508b09823f3f484950c59a47fa01730560d02251fffe05805ab",
+  "sources": {
+    "README.md": {
+      "sha256": "1dc6bfbaeca6b508b09823f3f484950c59a47fa01730560d02251fffe05805ab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\nopen Matrix\n\n/-- A finite continuous-time Markov generator in the column convention. -/\ndef SteadyStateBlock.IsMarkovGenerator {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  (∀ i j, i ≠ j → 0 ≤ M i j) ∧ ∀ j, ∑ i, M i j = 0\n\n/-- The steady-state block conjecture for real orthogonal commuting symmetries. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (L U : Matrix (Fin N) (Fin N) ℝ) (p : Fin N → ℝ),\n    SteadyStateBlock.IsMarkovGenerator L →\n    U ∈ Matrix.orthogonalGroup (Fin N) ℝ →\n    U * L = L * U →\n    ((∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1) →\n    L *ᵥ p = 0 →\n    ∀ (d : ℕ) (V : Matrix (Fin N) (Fin d) ℝ) (u : ℝ),\n      Vᵀ * V = 1 →\n      L * V = V * (Vᵀ * L * V) →\n      U * V = u • V →\n      (∀ x, U *ᵥ x = u • x → ∃ c, V *ᵥ c = x) →\n      (∃ c, V *ᵥ c = p) →\n      (∀ X : Matrix (Fin d) (Fin d) ℂ,\n        X ∈ Matrix.unitaryGroup (Fin d) ℂ →\n        X * (Vᵀ * L * V).map Complex.ofReal = (Vᵀ * L * V).map Complex.ofReal * X →\n        ∃ μ : ℂ, X = μ • (1 : Matrix (Fin d) (Fin d) ℂ)) →\n      ∃ (S : Matrix (Fin d) (Fin d) ℂ) (B : Matrix (Fin d) (Fin d) ℝ),\n        IsUnit S ∧ SteadyStateBlock.IsMarkovGenerator B ∧\n        S⁻¹ * (Vᵀ * L * V).map Complex.ofReal * S = B.map Complex.ofReal\n",
+    "state": "preparing",
+    "target_digest": "bceefd38be20034151a1301d21ed9dad4f626f4f3f728fc7b68fe6f00fe38ed4"
+  },
+  "target_id": "proposition"
+}
