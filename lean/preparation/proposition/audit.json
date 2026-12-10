@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero off-diagonal rate is allowed. For one state the off-diagonal condition is empty and the column sum forces the single entry to be zero.",
+      "clause": "markov-generator",
+      "conclusion": "Every diagonal is determined by its column through the zero-sum condition. The diagonal is permitted to be negative.",
+      "definitions": "A real entry is a rate from column j to row i. Nonnegative off-diagonal rates and zero column sums are exactly the displayed conjunction.",
+      "dependencies": "The real matrix type, order relation and finite column sums come from Mathlib and the predicate is defined in the frozen Target.",
+      "hypotheses": "The target assumes this predicate for L at line 13 and applies the same predicate to the required real B at line 29.",
+      "nonvacuity": "The zero matrix in positive dimension meets both conditions, and the registered four-state witness also has strictly positive off-diagonal rates.",
+      "quantifiers": "The predicate covers every ordered pair of distinct indices and every column of each square matrix to which it is applied.",
+      "scope_and_credit": "Sá, Ribeiro, Prosen and Bernard specify the real column convention in §1, p. 3, Eqs. (1)–(4). It governs both dimensions in the formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity matrix is permitted as a commuting symmetry. The eigenspace and unitary-commutant hypotheses still apply to its candidate block.",
+      "clause": "commuting-orthogonal-symmetry",
+      "conclusion": "Because U is invertible, U L U⁻¹ = L and U L = L U express the same commuting symmetry in the registered case.",
+      "definitions": "Mathlib orthogonal-group membership represents a real orthogonal matrix. The separate equality U * L = L * U fixes the commutation relation.",
+      "dependencies": "The target takes Mathlib membership in Matrix.orthogonalGroup over ℝ and uses ordinary multiplication of N by N matrices.",
+      "hypotheses": "The ambient generator hypothesis defines L. The assumed orthogonality supplies the invertibility used to express Eq. (5) as commutation.",
+      "nonvacuity": "The fixed theorem instantiates the ambient dimension with four and supplies the orthogonal and symmetry arguments for its chosen U.",
+      "quantifiers": "The claim is universal over N and over real matrices L and U on Fin N. Orthogonality and commutation are hypotheses on the chosen U.",
+      "scope_and_credit": "Equation (5) in §2, p. 4 gives commuting symmetry. Real orthogonality explicitly delimits the archived issue #17999 reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coordinates are allowed. In dimension zero the empty sum equals zero, so the asserted normalization has no witness.",
+      "clause": "stationary-probability",
+      "conclusion": "These clauses identify the invariant probability vector for the candidate block. The existential similarity conclusion then concerns that block.",
+      "definitions": "The finite sum equal to one normalizes p. Matrix-vector multiplication by L represents the differential equation at a stationary vector.",
+      "dependencies": "Mathlib supplies finite sums and matrix-vector multiplication. The frozen target states the probability conjunction directly.",
+      "hypotheses": "Nonnegativity, normalization and L *ᵥ p = 0 are explicit antecedents. The eigenspace containment condition occurs separately at line 23.",
+      "nonvacuity": "The fixed module supplies its four-coordinate p and has distinct lemmas for the probability conditions and for stationarity.",
+      "quantifiers": "The target quantifies universally over p in Fin N → ℝ and requires nonnegativity for every coordinate of the chosen p.",
+      "scope_and_credit": "Equation (1) gives the stationary equation, and Appendix A, p. 23 names and normalizes the steady state. The registered claim applies to each chosen stationary p.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-dimensional frame cannot contain the normalized p. A nonzero real eigenspace of an orthogonal U has eigenvalue +1 or −1.",
+      "clause": "full-eigenspace-and-frame",
+      "conclusion": "The hypotheses identify V as a basis of the whole eigenspace containing p and give the domain of the restricted generator.",
+      "definitions": "U V = u • V gives inclusion of the image in the eigenspace. The universal condition on x gives the reverse inclusion and Vᵀ V = I makes the columns orthonormal.",
+      "dependencies": "V, x and c are real by their matrix and vector types. Mathlib supplies the transpose, scalar action and typed identity.",
+      "hypotheses": "The image contains the chosen p through a separate existential coordinate vector. Normalization ensures p is nonzero, so u is a genuine eigenvalue.",
+      "nonvacuity": "The registered example uses d = 3 and u = 1. The fixed theorem uses distinct frame, eigenspace and contains_stationary premises.",
+      "quantifiers": "For every real u, natural d and real N by d matrix V satisfying the hypotheses, each u-eigenvector has a real coordinate vector through V.",
+      "scope_and_credit": "Section 2, pp. 4–5 identifies the block by scalar action of U and the invariant measure. Appendix A and issue #17999 support the full-sector reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula still applies if the block equals the ambient space. In one dimension it gives the scalar action on that invariant line.",
+      "clause": "restriction",
+      "conclusion": "The matrix entering both irreducibility and similarity is the restriction of L in the specified orthonormal basis of E.",
+      "definitions": "The compression A equals Vᵀ L V. The relation L V = V A says that A is the coordinate matrix of L on the image of V.",
+      "dependencies": "Multiplication and transpose are Mathlib matrix operations. The Lean arrow at line 20 makes the restriction identity explicit.",
+      "hypotheses": "The assumptions sentence derives invariance from commutation. For Ux = ux, U(Lx) = L(Ux) = uLx, and Vᵀ V = I gives the displayed coordinate formula.",
+      "nonvacuity": "The fixed witness provides an explicit invariant V and a three-by-three restriction, with separate equalities for compression and invariance.",
+      "quantifiers": "For every eligible frame the formula uses the restriction in that same frame. Its size is fixed by the number of basis columns d.",
+      "scope_and_credit": "The invariant block after Eq. (5), pp. 4–5, and the projection in Appendix A, Eq. (A2), motivate these coordinates for the archived reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When d is one every complex matrix is scalar. In each positive dimension unitarity also forces the modulus of such a scalar to be one.",
+      "clause": "unitary-commutant",
+      "conclusion": "The condition says the complex unitary centralizer consists of scalar operators and is used before asking for a Markov form.",
+      "definitions": "The commutant condition is X A = A X after entrywise real-to-complex inclusion. Being a scalar means X = μ I_d.",
+      "dependencies": "Matrix.unitaryGroup and Complex.ofReal provide the group and entrywise inclusion used by the target.",
+      "hypotheses": "Both unitarity and commutation are required of X. The entire universal implication is the irreducibility hypothesis on the block.",
+      "nonvacuity": "The fixed theorem has an irreducible lemma for its three-dimensional restriction, which result passes as the final antecedent.",
+      "quantifiers": "Every complex d by d matrix X in the unitary group that commutes with the complexified block must admit a complex scalar μ.",
+      "scope_and_credit": "The paper discusses further commuting symmetries in §2, pp. 4–5. The registered issue and fixed claim specify the complex unitary commutant criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The change of basis preserves the block size. For d = 1 the normalized p supplies a nonzero stationary vector in E, forcing A = 0 and permitting S = I.",
+      "clause": "same-dimension-markov-form",
+      "conclusion": "The target asserts the positive similarity conclusion with S⁻¹ A S = B over ℂ and requires that B satisfy the same column generator predicate.",
+      "definitions": "IsUnit expresses invertibility. Entrywise inclusion via Complex.ofReal lets S conjugate the real restriction to the real matrix B.",
+      "dependencies": "The frozen target uses the matrix inverse of a unit and maps both real matrices into complex square matrices of the same size.",
+      "hypotheses": "All ambient generator, invariant eigenspace, stationary and unitary-commutant premises precede the existential pair.",
+      "nonvacuity": "The condition has admissible instances, and the existing TrureTuring theorem provides one eligible three-dimensional block for which the pair cannot exist.",
+      "quantifiers": "For each set of admissible data the target asks for some pair S and B of size d by d, with S complex and B real.",
+      "scope_and_credit": "The conjecture is on p. 5. Appendix A addresses an adapted basis with Eq. (A3). TrureTuring result at lines 218–226 supplies the later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c560de55d72087175bc3eaa35ac85b5a3496f0e2ee93f64a58989634b9be114d",
+  "repository": "lean4human/L4H-20261210-001157-957E-SaRibeiroProsenBernardSteadyStateBlock",
+  "reviewer_operation": "site-review-RETnB-G3H7JRA82YY-tzf-cYAHPBV5e5LJZbiyWJBKY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English statement and assumptions cover the full proposition printed on the portal for the real orthogonal case. The seven rows account for generator conditions, symmetry, stationarity, the whole eigenspace and its basis, the restriction, the unitary commutant and same-size similarity. The paper places the conjecture after Eq. (5) and presents the sufficient projection and basis assumptions of Appendix A separately. The frozen target implements the archived universal reading as a positive proposition. The separately credited TrureTuring result addresses its negation. The publication response preserves both locale readings, and the Chinese assumptions and statement express the same domains, quantifiers and similarity direction as the frozen English clauses.",
+  "source_digest": "1dc6bfbaeca6b508b09823f3f484950c59a47fa01730560d02251fffe05805ab",
+  "target_id": "proposition"
+}
